@@ -1,0 +1,5 @@
+# command: npx tsc --noEmit
+date: 2026-11-28T12:55:36
+typescript: 5.6.3
+
+EXIT=0

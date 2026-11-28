@@ -1,0 +1,8 @@
+# command: git clone <repo> clean-clone && npm ci && npx vitest run
+# date: 2026-11-28T13:05:22
+
+npm ci EXIT=0 (fresh install into empty node_modules)
+ Test Files  6 passed (6)
+      Tests  54 passed (54)
+   Duration  26.81s (transform 8.11s, setup 2.45s, collect 51.36s, tests 10.03s, environment 5.48s, prepare 752ms)
+vitest EXIT=0

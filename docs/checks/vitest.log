@@ -1,0 +1,68 @@
+# command: npx vitest run --reporter=verbose
+date: 2026-11-28T12:55:36
+node: v26.13.1
+
+
+ RUN  v2.1.4 (cwd)
+
+ ✓ src/ops/channel-copy/__tests__/limit.test.ts > AC2 字数对比 > 未达上限：over 为假（18/20）
+ ✓ src/ops/channel-copy/__tests__/limit.test.ts > AC2 字数对比 > 正好等于上限：over 为假（边界取 > 而非 >=）
+ ✓ src/ops/channel-copy/__tests__/limit.test.ts > AC2 字数对比 > 超过上限一个字：over 为真
+ ✓ src/ops/channel-copy/__tests__/limit.test.ts > AC2 字数对比 > emoji 按一个字计，不因代理对翻倍
+ ✓ src/ops/channel-copy/__tests__/limit.test.ts > AC2 字数对比 > 空串长度 0 且不超限
+ ✓ src/ops/channel-copy/__tests__/limit.test.ts > AC2 字数对比 > 四个内容渠道的上限取自 CHANNELS 常量，逐条列出
+ ✓ src/ops/channel-copy/__tests__/poll.test.ts > 轮询节奏与次数上限 > 每 2 秒一次、最多 30 次，第 31 次不再发请求
+ ✓ src/ops/channel-copy/__tests__/poll.test.ts > 轮询节奏与次数上限 > 默认间隔确实是 2000 毫秒（用假定时器验证两次请求之间的等待）
+ ✓ src/ops/channel-copy/__tests__/poll.test.ts > 轮询节奏与次数上限 > 所有渠道不再是 pending 时提前结束
+ ✓ src/ops/channel-copy/__tests__/poll.test.ts > 轮询节奏与次数上限 > 部分渠道失败不影响其余渠道继续轮询到结束
+ ✓ src/ops/channel-copy/__tests__/poll.test.ts > 轮询节奏与次数上限 > 轮询请求报错时停下并回传错误信息
+ ✓ src/ops/channel-copy/__tests__/poll.test.ts > 轮询节奏与次数上限 > 外部中止后不再继续发请求
+ ✓ src/ops/channel-copy/__tests__/poll.test.ts > allSettled 与 mergeSnapshot > 空数组不算结束，仍有 pending 也不算结束
+ ✓ src/ops/channel-copy/__tests__/poll.test.ts > allSettled 与 mergeSnapshot > 增量快照不会覆盖掉本地已完成的渠道
+ ✓ src/ops/channel-copy/__tests__/can.test.ts > AC4 通知渠道与生成门禁 > 勾选通知但未选通知类型：canGenerate 为假，原因是「请选择通知类型」
+ ✓ src/ops/channel-copy/__tests__/can.test.ts > AC4 通知渠道与生成门禁 > 勾选通知并选好通知类型：canGenerate 为真，blockReason 为 null
+ ✓ src/ops/channel-copy/__tests__/can.test.ts > AC4 通知渠道与生成门禁 > 不勾选通知渠道：即便 notifyType 为空也能生成
+ ✓ src/ops/channel-copy/__tests__/can.test.ts > AC4 通知渠道与生成门禁 > 取消通知渠道时同步清空通知类型（表单内部行为的一致性断言）
+ ✓ src/ops/channel-copy/__tests__/can.test.ts > 生成门禁的其他前置条件 > 未选活动且未手动填写主题时不能生成
+ ✓ src/ops/channel-copy/__tests__/can.test.ts > 生成门禁的其他前置条件 > 手动填写主题后可以生成
+ ✓ src/ops/channel-copy/__tests__/can.test.ts > 生成门禁的其他前置条件 > 卖点全为空时不能生成
+ ✓ src/ops/channel-copy/__tests__/can.test.ts > 生成门禁的其他前置条件 > 卖点超过 50 字时不能生成，且能定位到具体下标
+ ✓ src/ops/channel-copy/__tests__/can.test.ts > 生成门禁的其他前置条件 > 卖点正好 50 字不算超限
+ ✓ src/ops/channel-copy/__tests__/can.test.ts > 生成门禁的其他前置条件 > 一个渠道都没勾时不能生成
+ ✓ src/ops/channel-copy/__tests__/can.test.ts > AC3 复制前置条件（纯函数层） > 未生效的草稿不可复制
+ ✓ src/ops/channel-copy/__tests__/can.test.ts > AC3 复制前置条件（纯函数层） > 已生效的草稿可复制
+ ✓ src/ops/channel-copy/__tests__/can.test.ts > AC3 复制前置条件（纯函数层） > 没有草稿时不可复制
+ ✓ src/ops/channel-copy/__tests__/card.test.tsx > AC1 部分失败：失败渠道显示中文原因，其他渠道正常展示 > 失败卡片带 card-failed 类，并把服务端中文原因原样展示
+ ✓ src/ops/channel-copy/__tests__/card.test.tsx > AC1 部分失败：失败渠道显示中文原因，其他渠道正常展示 > 失败卡片不渲染正文预览与复制按钮（避免把半成品当结果）
+ ✓ src/ops/channel-copy/__tests__/card.test.tsx > AC1 部分失败：失败渠道显示中文原因，其他渠道正常展示 > 失败渠道没有原因时给出兜底文案，不显示空白
+ ✓ src/ops/channel-copy/__tests__/card.test.tsx > AC1 部分失败：失败渠道显示中文原因，其他渠道正常展示 > 同一批里失败渠道与成功渠道可以并存，各自渲染互不影响
+ ✓ src/ops/channel-copy/__tests__/card.test.tsx > AC2 字数超限字段以红色显示 > 超限的标题行带 limit-over 类，未超限的正文行不带
+ ✓ src/ops/channel-copy/__tests__/card.test.tsx > AC2 字数超限字段以红色显示 > 超限行展示「实际/上限」与「超限」标记，未超限行只有「实际/上限」
+ ✓ src/ops/channel-copy/__tests__/card.test.tsx > AC2 字数超限字段以红色显示 > 多张卡片里 limit-over 节点数量与超限字段数一致（本例 2 处）
+ ✓ src/ops/channel-copy/__tests__/card.test.tsx > AC2 字数超限字段以红色显示 > 检查器 error 与 warn 分别带不同类名，供红色 / 黄色区分
+ ✓ src/ops/channel-copy/__tests__/card.test.tsx > AC3 未生效时「复制正文」按钮禁用 > status=pending_review：按钮 disabled，title 为「复核通过后才能复制使用」
+ ✓ src/ops/channel-copy/__tests__/card.test.tsx > AC3 未生效时「复制正文」按钮禁用 > status=reviewing / rejected 同样禁用
+ ✓ src/ops/channel-copy/__tests__/notify.test.tsx > AC4 勾选通知但未选通知类型时生成按钮不可点击（组件层） > 初始状态下按钮禁用，并给出「请选择活动」的原因
+ ✓ src/ops/channel-copy/__tests__/flow.test.tsx > 端到端流程：输入 → 生成中 → 结果（正常场景） > 顶部固定提示逐字正确，且带 sticky 定位
+ ✓ src/ops/channel-copy/__tests__/flow.test.tsx > 端到端流程：输入 → 生成中 → 结果（正常场景） > 未生成时结果区是空态，没有卡片
+ ✓ src/ops/channel-copy/__tests__/card.test.tsx > AC3 未生效时「复制正文」按钮禁用 > status=effective：按钮可用，点击后剪贴板被调用一次且文案变为「已复制」（成对断言）
+ ✓ src/ops/channel-copy/__tests__/card.test.tsx > AC3 未生效时「复制正文」按钮禁用 > 未生效时点击按钮不会触发剪贴板（禁用是真的禁用，不只是样式）
+ ✓ src/ops/channel-copy/__tests__/card.test.tsx > 卡片其余动作 > 改写菜单展开后列出四个动作，点击回传 channel 与动作类型
+ ✓ src/ops/channel-copy/__tests__/card.test.tsx > 卡片其余动作 > 「去复核」按钮回传渠道名
+ ✓ src/ops/channel-copy/__tests__/card.test.tsx > 卡片其余动作 > 生成中的卡片只有骨架与提示，没有正文与按钮
+ ✓ src/ops/channel-copy/__tests__/notify.test.tsx > AC4 勾选通知但未选通知类型时生成按钮不可点击（组件层） > 勾选「站内通知」后生成按钮变为 disabled，并出现通知类型下拉 804ms
+ ✓ src/ops/channel-copy/__tests__/notify.test.tsx > AC4 勾选通知但未选通知类型时生成按钮不可点击（组件层） > 按钮 disabled 状态与 canGenerate 同源：逐组比对函数返回值与 DOM 679ms
+ ✓ src/ops/channel-copy/__tests__/flow.test.tsx > 端到端流程：输入 → 生成中 → 结果（正常场景） > 生成后 4 个渠道各出一张卡片，全部完成且无失败 1680ms
+ ✓ src/ops/channel-copy/__tests__/notify.test.tsx > AC4 勾选通知但未选通知类型时生成按钮不可点击（组件层） > 选了通知类型后生成按钮恢复可点击 719ms
+ ✓ src/ops/channel-copy/__tests__/notify.test.tsx > AC4 勾选通知但未选通知类型时生成按钮不可点击（组件层） > 取消勾选通知后通知类型下拉消失，按钮重新可点 623ms
+ ✓ src/ops/channel-copy/__tests__/notify.test.tsx > 卖点计数的界面联动（与 AC2 同一套 limitView） > 三条卖点初始都是 0/50
+ ✓ src/ops/channel-copy/__tests__/flow.test.tsx > 端到端流程：部分失败场景（AC1） > 小红书失败时该卡片显示中文原因，其余三个渠道照常出正文 1463ms
+ ✓ src/ops/channel-copy/__tests__/notify.test.tsx > 卖点计数的界面联动（与 AC2 同一套 limitView） > 输入后计数实时更新，超过 50 字时该条计数带 limit-over 且生成按钮禁用 1396ms
+ ✓ src/ops/channel-copy/__tests__/flow.test.tsx > 端到端流程：部分失败场景（AC1） > 部分失败后仍可回到输入区重新填写 1506ms
+
+ Test Files  6 passed (6)
+      Tests  54 passed (54)
+   Start at  12:53:39
+   Duration  29.04s (transform 8.48s, setup 3.20s, collect 52.84s, tests 10.07s, environment 9.59s, prepare 1.62s)
+
+EXIT=0

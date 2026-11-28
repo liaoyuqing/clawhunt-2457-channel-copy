@@ -1,0 +1,425 @@
+:root {
+  --cc-bg: #f5f6f8;
+  --cc-panel: #ffffff;
+  --cc-line: #e3e6eb;
+  --cc-text: #1f2329;
+  --cc-muted: #6b7280;
+  --cc-danger: #d54941;
+  --cc-danger-bg: #fdeceb;
+  --cc-warn: #b7791f;
+  --cc-warn-bg: #fdf5e3;
+  --cc-primary: #0052d9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--cc-bg);
+  color: var(--cc-text);
+  font-family: 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.cc-page {
+  min-height: 100vh;
+  padding-bottom: 64px;
+}
+
+/* 顶部固定提示：sticky 而非 fixed，避免遮住左侧表单 */
+.cc-banner {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 24px;
+  background: #fff7e6;
+  border-bottom: 1px solid #ffd591;
+  color: #874d00;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.cc-banner__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fa8c16;
+  flex: none;
+}
+
+.cc-page__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px 12px;
+}
+
+.cc-page__title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.cc-page__sub {
+  margin: 4px 0 0;
+  color: var(--cc-muted);
+  font-size: 13px;
+}
+
+.cc-notice {
+  margin: 0 24px 12px;
+  padding: 10px 12px;
+  border: 1px solid #ffd591;
+  border-radius: 6px;
+  background: #fff7e6;
+  color: #874d00;
+}
+
+.cc-layout {
+  display: grid;
+  grid-template-columns: 400px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+  padding: 0 24px 24px;
+}
+
+@media (max-width: 1100px) {
+  .cc-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cc-form {
+  position: sticky;
+  top: 56px;
+}
+
+.cc-points {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.cc-point {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cc-point__count {
+  flex: none;
+  min-width: 56px;
+  color: var(--cc-muted);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  text-align: right;
+}
+
+/* 超限一律红色：输入计数、卡片字数行、卖点框共用这一个类 */
+.limit-over,
+.limit-over .cc-limit__value,
+.cc-point__count.limit-over {
+  color: var(--cc-danger) !important;
+  font-weight: 600;
+}
+
+.cc-point.limit-over input {
+  border-color: var(--cc-danger) !important;
+}
+
+.cc-channels {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 4px 0 0;
+}
+
+.cc-channel__name {
+  font-weight: 500;
+}
+
+.cc-channel__hint {
+  margin-left: 8px;
+  color: var(--cc-muted);
+  font-size: 12px;
+}
+
+.cc-field-error {
+  flex: 1 0 100%;
+  width: 100%;
+  margin: 6px 0 0;
+  color: var(--cc-danger);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* TDesign 的 controls-content 是 flex 行，错误文案要独占一行 */
+.t-form__controls-content {
+  flex-wrap: wrap;
+}
+
+.cc-form__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--cc-line);
+}
+
+.cc-form__reason {
+  color: var(--cc-muted);
+  font-size: 12px;
+}
+
+.cc-main {
+  min-width: 0;
+}
+
+.cc-summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--cc-line);
+  border-radius: 6px;
+  background: var(--cc-panel);
+  font-size: 13px;
+}
+
+.cc-summary__attempt,
+.cc-summary__copyable {
+  margin-left: auto;
+  color: var(--cc-muted);
+  font-size: 12px;
+}
+
+.cc-summary__copyable {
+  margin-left: 0;
+}
+
+.cc-empty {
+  padding: 48px 24px;
+  border: 1px dashed var(--cc-line);
+  border-radius: 8px;
+  background: var(--cc-panel);
+  color: var(--cc-muted);
+  text-align: center;
+}
+
+.cc-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 16px;
+}
+
+.cc-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--cc-line);
+  border-radius: 8px;
+  background: var(--cc-panel);
+}
+
+.cc-card--failed {
+  border-color: #f5b1ad;
+  background: #fffbfb;
+}
+
+.cc-card--pending {
+  opacity: 0.9;
+}
+
+.cc-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cc-card__title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.cc-card__reason {
+  margin: 0;
+  padding: 10px 12px;
+  border-left: 3px solid var(--cc-danger);
+  border-radius: 4px;
+  background: var(--cc-danger-bg);
+  color: #a8071a;
+  font-size: 13px;
+}
+
+.cc-card__hint {
+  margin: 0;
+  color: var(--cc-muted);
+  font-size: 12px;
+}
+
+.cc-card__preview {
+  max-height: 132px;
+  overflow: hidden;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: #f7f8fa;
+}
+
+.cc-card__body {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.cc-limits {
+  display: flex;
+  gap: 16px;
+  font-size: 12px;
+  color: var(--cc-muted);
+}
+
+.cc-limit {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--cc-muted);
+}
+
+.cc-limit__label {
+  color: var(--cc-muted);
+}
+
+.cc-limit__value {
+  font-variant-numeric: tabular-nums;
+}
+
+.cc-limit__flag {
+  margin-left: 4px;
+  padding: 0 4px;
+  border-radius: 3px;
+  background: var(--cc-danger-bg);
+  font-size: 11px;
+}
+
+.cc-issues {
+  border-top: 1px dashed var(--cc-line);
+  padding-top: 10px;
+}
+
+.cc-issues__empty {
+  margin: 0;
+  color: var(--cc-muted);
+  font-size: 12px;
+}
+
+.cc-issues__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cc-issue {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 6px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.cc-issue--error {
+  background: var(--cc-danger-bg);
+  color: #a8071a;
+}
+
+.cc-issue--warn {
+  background: var(--cc-warn-bg);
+  color: #874d00;
+}
+
+.cc-issue__badge {
+  flex: none;
+  padding: 0 4px;
+  border-radius: 3px;
+  font-size: 11px;
+  line-height: 18px;
+}
+
+.cc-issue--error .cc-issue__badge {
+  background: var(--cc-danger);
+  color: #fff;
+}
+
+.cc-issue--warn .cc-issue__badge {
+  background: #fa8c16;
+  color: #fff;
+}
+
+.cc-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--cc-line);
+}
+
+.cc-copy-wrap {
+  display: inline-flex;
+}
+
+.cc-copy-hint {
+  color: var(--cc-muted);
+  font-size: 12px;
+}
+
+.cc-card__skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cc-card__skeleton span {
+  height: 12px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #f0f1f3 25%, #e6e8eb 37%, #f0f1f3 63%);
+  background-size: 400% 100%;
+  animation: cc-shimmer 1.4s ease infinite;
+}
+
+.cc-card__skeleton span:nth-child(2) {
+  width: 88%;
+}
+
+.cc-card__skeleton span:nth-child(3) {
+  width: 64%;
+}
+
+@keyframes cc-shimmer {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0 50%;
+  }
+}

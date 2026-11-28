@@ -1,0 +1,32 @@
+# command: node scripts/screenshots.mjs (Playwright Chromium, viewport 1440x980 @2x)
+date: 2026-11-28T12:55:36
+
+banner text = "AI 草稿，需主管审批，系统不会自动发布或发送"
+banner css position = sticky
+empty state visible = true
+screenshot 01-input.png = artifacts/01-input.png
+generate button disabled after fill = false
+pending cards during generation = 3
+finished cards during generation = 1
+progress text during generation = "共 4 个渠道 完成 1 已轮询 1 次 / 上限 30 可复制 0 篇"
+screenshot 02-generating.png = artifacts/02-generating.png
+result cards = 4
+limit-over nodes (AC2) = 2
+copy buttons disabled while pending_review = 4
+screenshot 03-result.png = artifacts/03-result.png
+banner y after scrolling 500px = 0
+banner visible after scrolling 500px = true
+screenshot 05-banner-after-scroll.png = artifacts/05-banner-after-scroll.png
+copy button disabled after review (wechat_group) = false
+copy button text after click = "已复制"
+screenshot 06-effective-copy.png = artifacts/06-effective-copy.png
+AC4 generate disabled with notify but no type = true
+AC4 block reason = "请选择通知类型"
+AC4 notify hint = "勾选站内通知后必须选择通知类型"
+screenshot 07-notify-blocked.png = artifacts/07-notify-blocked.png
+AC4 generate disabled after picking notify type = false
+screenshot 08-notify-selected.png = artifacts/08-notify-selected.png
+partial: failed cards = 1
+partial: failed reason text = "上游内容检查未通过：正文含「最」等极限词，请改写后重试"
+partial: channels with body preview = 3
+screenshot 04-partial-failure.png = artifacts/04-partial-failure.png
